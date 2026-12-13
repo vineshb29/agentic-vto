@@ -1,0 +1,102 @@
+.studio-dialog { width: min(920px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); padding: 0; border: 1px solid #ccd9d0; border-radius: 14px; background: #fafbf8; color: #243b3f; box-shadow: 0 24px 100px #0008; }
+.studio-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.studio-dialog::backdrop { background: #061416bd; backdrop-filter: blur(6px); }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 24px; border-bottom: 1px solid #dce5dc; }
+.dialog-heading h2 { font-size: 20px; color: #24483e; }
+.dialog-content { padding: 24px; overflow-y: auto; overscroll-behavior: contain; max-height: calc(100dvh - 128px); min-height: 0; }
+.dialog-content > p { font-size: 14px; color: #50685b; }
+.dialog-content .session-details { margin-top: 16px; border-top: 0; }
+.dialog-content .details-inner { padding-bottom: 0; }
+.dialog-content .live-notes { max-height: min(65dvh, 650px); }
+.dialog-content .details-topic-select { margin-bottom: 15px; }
+.cinema-agenda-list { padding: 0; margin: 0; list-style: none; }
+.cinema-agenda-list li { display: flex; align-items: flex-start; gap: 17px; padding: 17px 0; border-bottom: 1px solid #dde6dd; }
+.cinema-agenda-list li > span { color: #748d74; font-size: 12px; padding-top: 3px; }
+.cinema-agenda-list li > div { flex: 1; min-width: 0; }
+.cinema-agenda-list strong { font-size: 14px; font-weight: 500; line-height: 1.65; display: block; color: #375b46; }
+.cinema-agenda-list small { display: block; font-size: 11px; color: #799276; margin-top: 5px; }
+.cinema-app { height: 100dvh; min-height: 0; display: grid; grid-template-rows: 56px minmax(0, 1fr); overflow: hidden; background: #0c1d24; color: #e5eeea; }
+.cinema-app .studio-header { height: 56px; min-height: 0; background: #0c1d24; border-bottom-color: #233a40; padding: 0 25px; }
+.cinema-app .studio-brand > strong { font-size: 25px; color: #f0f5ec; }
+.cinema-app .studio-brand > span { color: #a6c8bf; font-size: 14px; border-left-color: #35504e; }
+.cinema-app .history-select select { color: #a5bdb6; background: #0c1d24; font-size: 11px; }
+.cinema-app .studio-header .icon-button { color: #a6beb8; }
+.cinema-app .icon-button:hover { background: #28433f; }
+.cinema-main { max-width: none; width: 100%; min-height: 0; margin: 0; padding: 14px 24px 10px; overflow: hidden; }
+.cinema-main .cinema-loading { height: 100%; display: grid; place-items: center; }
+.cinema-theatre { height: 100%; min-height: 0; display: grid; grid-template-rows: 56px minmax(0, 1fr) 96px 76px; gap: 10px; }
+.cinema-topic { display: flex; justify-content: space-between; align-items: center; gap: 22px; min-height: 0; }
+.cinema-topic > div { min-width: 0; }
+.cinema-eyebrow { font-size: 10px; letter-spacing: .8px; color: #94b8af; }
+.cinema-topic h1 { color: #eaf0e9; font-size: clamp(16px, 1.8vw, 24px); font-weight: 500; line-height: 1.3; letter-spacing: -.3px; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cinema-generation { display: flex; align-items: center; gap: 6px; color: #8ba99e; font-size: 10px; flex-shrink: 0; }
+.cinema-screen { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 14px; min-height: 0; min-width: 0; }
+.cinema-cast, .cinema-visual { min-height: 0; min-width: 0; height: 100%; position: relative; border-radius: 13px; overflow: hidden; }
+.cinema-cast { background: #152d32; border: 1px solid #28464a; }
+.cinema-cast .debate-stage { margin: 0; border-radius: 0; border: 0; }
+.cinema-visual { background: #101f29; border: 1px solid #2a404b; }
+.cinema-visual > * { min-height: 0; height: 100%; width: 100%; }
+.cinema-subtitles { align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6px 24px; gap: 7px; min-height: 0; }
+.subtitle-speaker { font-size: 10px; font-weight: 600; letter-spacing: .9px; color: #89b5a8; text-transform: uppercase; }
+.cinema-subtitles p { color: #9eb2b0; font-size: clamp(16px, 1.65vw, 22px); line-height: 1.4; font-weight: 400; margin: 0; max-width: 1050px; overflow-wrap: anywhere; }
+.cinema-subtitles.has-caption p { color: #f5f4e9; text-shadow: 0 2px 8px #0006; }
+.cinema-player { min-height: 0; display: grid; grid-template-rows: 3px minmax(0, 1fr) 12px; row-gap: 6px; }
+.cinema-player progress { appearance: none; height: 3px; width: 100%; border: 0; border-radius: 5px; overflow: hidden; background: #28413f; color: #79b49a; }
+.cinema-player progress::-webkit-progress-bar { background: #28413f; }
+.cinema-player progress::-webkit-progress-value { background: #79b49a; }
+.cinema-player progress::-moz-progress-bar { background: #79b49a; }
+.cinema-player-row { display: flex; align-items: center; gap: 19px; min-height: 0; }
+.cinema-play-buttons { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+.cinema-play-buttons .button-primary { background: #a6d2bd; border-color: #a6d2bd; color: #15382f; min-height: 37px; font-size: 12px; padding: 8px 15px; }
+.cinema-play-buttons .button-primary:not(:disabled):hover { background: #bce2cb; }
+.cinema-play-buttons .icon-button { color: #d0ded5; min-height: 36px; min-width: 34px; }
+.cinema-audio-status { font-size: 10px; color: #8eaaa2; display: flex; align-items: center; gap: 7px; line-height: 1.5; flex: 1; min-width: 0; }
+.cinema-tools { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.cinema-tools button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 35px; min-width: 35px; color: #adc6be; padding: 8px; border-radius: 6px; font-size: 11px; }
+.cinema-tools button:hover { background: #243f3a; color: #e4f0e6; }
+.cinema-tools .cinema-warning { color: #e6bd80; }
+.cinema-disclosure { font-size: 9px; line-height: 12px; color: #78948d; text-align: center; }
+@media(max-width: 1000px) {
+  .cinema-main { padding: 12px 18px 10px; }
+  .cinema-player-row { gap: 12px; }
+  .cinema-audio-status { font-size: 9px; }
+  .cinema-tools button { gap: 5px; padding: 7px; font-size: 10px; }
+  .cinema-screen { gap: 10px; }
+}
+@media(max-width: 700px) {
+  .cinema-app { grid-template-rows: 54px minmax(0, 1fr); }
+  .cinema-app .studio-header { height: 54px; padding: 0 17px; }
+  .cinema-main { padding: 10px 14px 8px; }
+  .cinema-theatre { grid-template-rows: 61px minmax(0, 1fr) 104px 99px; gap: 8px; }
+  .cinema-topic { align-items: flex-start; gap: 12px; }
+  .cinema-topic h1 { font-size: 16px; line-height: 1.4; }
+  .cinema-eyebrow { font-size: 9px; }
+  .cinema-generation { font-size: 9px; margin-top: 2px; }
+  .cinema-screen { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 39fr) minmax(0, 61fr); gap: 9px; }
+  .cinema-cast, .cinema-visual { border-radius: 10px; }
+  .cinema-subtitles { padding: 3px 8px; gap: 6px; }
+  .subtitle-speaker { font-size: 9px; line-height: 13px; }
+  .cinema-subtitles p { font-size: 16px; line-height: 1.35; max-width: 550px; }
+  .cinema-player { grid-template-rows: 2px minmax(0, 1fr) 10px; row-gap: 5px; }
+  .cinema-player-row { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 37px 31px; gap: 5px 12px; }
+  .cinema-tools { grid-column: 1 / -1; width: 100%; justify-content: space-between; margin: 0; }
+  .cinema-tools button { min-height: 31px; padding: 6px 10px; }
+  .cinema-tools button span { position: absolute; height: 1px; width: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .cinema-play-buttons .button-primary { font-size: 11px; padding: 8px 12px; }
+  .cinema-audio-status { font-size: 9px; justify-content: flex-end; }
+  .cinema-disclosure { font-size: 8px; line-height: 10px; }
+  .studio-dialog { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); border-radius: 11px; }
+  .dialog-heading { padding: 13px 16px; }
+  .dialog-heading h2 { font-size: 18px; }
+  .dialog-content { padding: 18px 16px; max-height: calc(100dvh - 100px); }
+  .dialog-content .details-topic-select { gap: 7px; }
+}
+@media(max-height: 620px) and (min-width: 701px) {
+  .cinema-app { grid-template-rows: 46px minmax(0, 1fr); }
+  .cinema-app .studio-header { height: 46px; }
+  .cinema-main { padding-top: 8px; }
+  .cinema-theatre { grid-template-rows: 45px minmax(0, 1fr) 74px 65px; gap: 7px; }
+  .cinema-topic h1 { font-size: 17px; -webkit-line-clamp: 1; }
+  .cinema-subtitles p { font-size: 17px; }
+}
+@media(prefers-reduced-motion: reduce) { .cinema-app *, .studio-dialog * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

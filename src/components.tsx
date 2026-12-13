@@ -1,0 +1,20 @@
+import type { ReactNode } from 'react';
+import { AlertCircle, ArrowUpRight, LoaderCircle, Sparkles, Check, MessageSquare, BookOpen } from 'lucide-react';
+import { safeUrl } from './api';
+import type { Agent, Citation, Session } from './types';
+
+export const agents: { id: Agent; name: string; role: string; detail: string; initials: string }[] = [
+  { id: 'chair', name: 'Noor', role: 'Voorzitter', detail: 'Houdt de vraag scherp en verbindt de inzichten.', initials: 'N' },
+  { id: 'analyst', name: 'Daan', role: 'Fiscalist', detail: 'Duikt in de fiscale inhoud en onderbouwing.', initials: 'D' },
+  { id: 'challenger', name: 'Eva', role: 'Tegendenker', detail: 'Daagt aannames uit en zoekt de nuance.', initials: 'E' },
+  { id: 'practitioner', name: 'Sam', role: 'Praktijk', detail: 'Vertaalt het gesprek naar de dagelijkse praktijk.', initials: 'S' },
+];
+export function Avatar({ agent, small = false }: { agent: Agent; small?: boolean }) { const a = agents.find(a => a.id === agent); return <span className={'avatar avatar-' + agent + (small ? ' avatar-small' : '')} aria-hidden="true">{a?.initials || '?'}</span>; }
+export function AgentList() { return <div className="agent-list">{agents.map(a => <div className="agent-person" key={a.id}><Avatar agent={a.id} /><div><div className="agent-name">{a.name} <span>{a.role}</span></div><p>{a.detail}</p></div></div>)}</div>; }
+export function ErrorNotice({ children, retry }: { children: ReactNode; retry?: () => void }) { return <div className="notice notice-error" role="alert"><AlertCircle size={18}/><div>{children}{retry && <button className="text-button" onClick={retry}>Opnieuw proberen</button>}</div></div>; }
+export function Loading({ text = 'Even ophalen…' }: { text?: string }) { return <div className="loading-state" role="status"><LoaderCircle className="spin" size={24}/><span>{text}</span></div>; }
+export function Empty({ title, children, icon = 'book' }: { title: string; children: ReactNode; icon?: 'book' | 'chat' | 'check' }) { const Icon = icon === 'chat' ? MessageSquare : icon === 'check' ? Check : BookOpen; return <div className="empty-state"><span className="empty-icon"><Icon size={25}/></span><h3>{title}</h3><div>{children}</div></div>; }
+export function AiDisclosure({ compact = false }: { compact?: boolean }) { return <div className={'ai-disclosure' + (compact ? ' compact' : '')}><Sparkles size={16}/><p>{compact ? 'AI-concept · controleer inhoud en bronnen vóór gebruik.' : 'Vier AI-personages, geen Company-medewerkers. Hun bijdragen en stemmen zijn kunstmatig gegenereerd. Dit is een voorbereiding op vaktechnisch overleg, geen fiscaal advies. Jij controleert de bronnen en beslist.'}</p></div>; }
+export function SourceLink({ url, title }: { url: string | null; title: string }) { const href = safeUrl(url); return href ? <a className="source-link" href={href} target="_blank" rel="noopener noreferrer">{title}<ArrowUpRight size={14}/><span className="sr-only"> (opent in nieuw tabblad)</span></a> : <span className="source-label">{title}<span className="source-unavailable">Geen externe link beschikbaar</span></span>; }
+export function Sources({ sources }: { sources: Citation[] }) { return <div className="sources-list">{sources.map((s, i) => <div className="source-item" key={s.id}><span className="source-number">{String(i + 1).padStart(2, '0')}</span><div><SourceLink url={s.url} title={s.title}/>{s.excerpt && <p>{s.excerpt}</p>}</div></div>)}</div>; }
+export function SessionStatus({ session }: { session: Session }) { const label = session.runStatus === 'running' ? 'In gesprek' : session.runStatus === 'failed' ? 'Onderbroken' : session.runStatus === 'cancelled' ? 'Gestopt' : session.status === 'reviewed' ? 'Gereviewd' : 'Concept'; return <span className={'status-tag ' + (session.runStatus === 'running' ? 'status-live' : session.status === 'reviewed' ? 'status-reviewed' : '')}>{session.runStatus === 'running' ? <span className="live-dot"/> : session.status === 'reviewed' ? <Check size={12}/> : null}{label}</span>; }

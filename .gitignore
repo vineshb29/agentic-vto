@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.local/
+data/
+*.log
+coverage/
+.vercel/
+.output/
+voice-model/
+__pycache__/
+*.pyc
+*.zip
+!.env.example

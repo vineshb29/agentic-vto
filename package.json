@@ -1,0 +1,42 @@
+{
+  "name": "company-vto-studio",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env server/bootstrap.mjs --dev",
+    "build": "vite build",
+    "start": "node --env-file=.env server/bootstrap.mjs",
+    "start:legacy": "node --env-file=.env server/index.mjs",
+    "build:vercel": "npm run check && npm test && node tools/download-voice-model.mjs && vite build",
+    "test": "node --test tests/*.test.mjs",
+    "check": "tsc --noEmit",
+    "test:browser": "node tests/e2e.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "verify:voice": "node tools/verify-voice.mjs"
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.10.0",
+    "@dagrejs/dagre": "^3.1.1",
+    "@xyflow/react": "^12.11.6",
+    "express": "^5.1.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.186.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.185.4",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
